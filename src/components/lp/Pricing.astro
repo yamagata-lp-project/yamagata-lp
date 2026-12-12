@@ -3,6 +3,7 @@ import keitora from "../../assets/lp/keitora.webp";
 import truck15t from "../../assets/lp/1.5t.webp";
 import truck2t from "../../assets/lp/2tver2.webp";
 import { Image } from "astro:assets";
+import CampaignBanner from "./CampaignBanner.astro";
 
 const plans = [
 	{
@@ -94,6 +95,8 @@ const keitoraSizes = [
 		<p class="pricing__note">
 			{cardNotes.map((note) => <span class="pricing__note-line">{note}</span>)}
 		</p>
+
+		<CampaignBanner />
 	</div>
 </section>
 

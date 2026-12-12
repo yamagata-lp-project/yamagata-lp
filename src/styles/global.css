@@ -66,8 +66,9 @@ body {
 }
 
 @media (max-width: 767px) {
-	body {
-		padding-bottom: 69px;
+	/* 下部固定バー（赤帯＋ボタン）の高さぶん空ける */
+	body:has(.sticky-cta) {
+		padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
 	}
 }
 
