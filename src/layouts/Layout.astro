@@ -166,11 +166,5 @@ const {
 				style="display:none;visibility:hidden"></iframe>
 		</noscript>
 		<slot />
-		<script>
-			// キャンペーン期限を過ぎたら赤帯バナーを隠す（期限は src/config/campaign.ts）
-			document.querySelectorAll<HTMLElement>("[data-campaign-end]").forEach((el) => {
-				if (Date.now() > Date.parse(el.dataset.campaignEnd ?? "")) el.hidden = true;
-			});
-		</script>
 	</body>
 </html>
