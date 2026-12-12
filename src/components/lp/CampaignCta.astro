@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import iconLine from "../../assets/lp/LINE_Brand_icon.webp";
 import badge30min from "../../assets/lp/campaign-30min.png";
 import freedial from "../../assets/lp/campaign-freedial.png";
 import freedialWhite from "../../assets/lp/campaign-freedial-white.png";
@@ -36,10 +35,6 @@ const TEL = "0120-442-999";
 			<a href="/estimate/" class="campaign-cta__button campaign-cta__button--form">
 				<Icon name="lucide:mail" class="campaign-cta__icon" aria-hidden="true" />
 				無料見積もりフォーム
-			</a>
-			<a href="https://lin.ee/zZWo2lf" class="campaign-cta__button campaign-cta__button--line" target="_blank" rel="noopener">
-				<Image src={iconLine} alt="" width={48} height={48} class="campaign-cta__icon" />
-				簡単LINE見積もり
 			</a>
 		</div>
 	</div>
@@ -245,11 +240,6 @@ const TEL = "0120-442-999";
 	.campaign-cta__button--form {
 		background: #eb6100;
 		border-color: #8b0000;
-	}
-
-	.campaign-cta__button--line {
-		background: #094;
-		border-color: #00662d;
 	}
 
 	.campaign-cta__icon {

@@ -66,9 +66,13 @@ body {
 }
 
 @media (max-width: 767px) {
-	/* 下部固定バー（赤帯＋ボタン）の高さぶん空ける */
-	body:has(.sticky-cta) {
-		padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+	body {
+		padding-bottom: 69px;
+	}
+
+	/* 固定バーにキャンペーンの赤帯が出ている間は、その高さ(約46px)ぶん足す */
+	body:has(.sticky-cta__campaign:not([hidden])) {
+		padding-bottom: 115px;
 	}
 }
 
