@@ -1,0 +1,73 @@
+---
+import { CAMPAIGN_END } from "../../config/campaign";
+---
+
+{/* 画面下部に固定する赤帯。スマホでは固定ボタン(StickyMobileCta)のすぐ上に重ねる */}
+<div class="campaign-bar" data-campaign-end={CAMPAIGN_END}>
+	<p class="campaign-bar__main">12/20までの回収で<span class="campaign-bar__big">15%OFF</span></p>
+	<p class="campaign-bar__note">「15%OFFを見た」とお伝えください</p>
+</div>
+
+<style is:global>
+	:root {
+		--campaign-bar-h: 56px;
+	}
+
+	.campaign-bar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 190;
+		height: var(--campaign-bar-h);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		overflow: hidden;
+		background: #e60033;
+		color: #fff;
+		text-align: center;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.campaign-bar[hidden] {
+		display: none;
+	}
+
+	.campaign-bar__main {
+		font-size: clamp(12px, 3.6vw, 16px);
+		white-space: nowrap;
+	}
+
+	.campaign-bar__big {
+		font-size: clamp(20px, 6vw, 26px);
+		font-weight: 900;
+	}
+
+	.campaign-bar__note {
+		font-size: clamp(10px, 2.9vw, 12px);
+		white-space: nowrap;
+	}
+
+	body:has(.campaign-bar:not([hidden])) {
+		padding-bottom: var(--campaign-bar-h);
+	}
+
+	/* 88px は固定ボタンの高さ(72px + 上下の余白16px) */
+	@media (max-width: 767px) {
+		.campaign-bar {
+			bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+		}
+
+		body:has(.campaign-bar:not([hidden])) {
+			padding-bottom: calc(88px + var(--campaign-bar-h) + env(safe-area-inset-bottom, 0px));
+		}
+
+		body.is-menu-open .campaign-bar {
+			display: none;
+		}
+	}
+</style>
