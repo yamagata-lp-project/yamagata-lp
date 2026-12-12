@@ -69,11 +69,6 @@ body {
 	body {
 		padding-bottom: 69px;
 	}
-
-	/* 固定バーにキャンペーンの赤帯が出ている間は、その高さ(約46px)ぶん足す */
-	body:has(.sticky-cta__campaign:not([hidden])) {
-		padding-bottom: 115px;
-	}
 }
 
 img {

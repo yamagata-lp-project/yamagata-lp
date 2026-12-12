@@ -2,16 +2,11 @@
 import iconPhone from "../../assets/lp/flow-icon-01.svg";
 import iconLine from "../../assets/lp/LINE_Brand_icon.webp";
 import { Image } from "astro:assets";
-import { CAMPAIGN_END } from "../../config/campaign";
 
 const TEL = "0120-442-999";
 ---
 
 <div class="sticky-cta" role="navigation" aria-label="お問い合わせ">
-	<p class="sticky-cta__campaign" data-campaign-end={CAMPAIGN_END}>
-		12/20までの回収で<b>15%OFF</b>
-		<span class="sticky-cta__say">「15%OFFを見た」とお伝えください</span>
-	</p>
 	<a href={`tel:${TEL.replace(/-/g, "")}`} class="sticky-cta__btn sticky-cta__btn--phone">
 		<span class="sticky-cta__icon sticky-cta__icon--phone">
 			<Image src={iconPhone} alt="" width={22} height={22} />
@@ -57,53 +52,10 @@ const TEL = "0120-442-999";
 			bottom: 0;
 			z-index: 200;
 			display: flex;
-			flex-wrap: wrap;
 			gap: 6px;
 			background: #fff;
 			padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
 			box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
-		}
-
-		/* ボタン列の上に、バーの幅いっぱいの赤帯を置く */
-		.sticky-cta__campaign {
-			position: relative;
-			overflow: hidden;
-			flex: 0 0 calc(100% + 20px);
-			margin: -8px -10px 2px;
-			padding: 4px 8px;
-			background: #e60c2a;
-			color: #fff;
-			text-align: center;
-			font-family: var(--font-heading);
-			font-weight: 700;
-			font-size: 13px;
-			line-height: 1.4;
-		}
-
-		.sticky-cta__campaign[hidden] {
-			display: none;
-		}
-
-		.sticky-cta__campaign b {
-			color: #fff200;
-			font-size: 16px;
-		}
-
-		.sticky-cta__campaign::after {
-			content: "";
-			position: absolute;
-			top: 0;
-			left: -40%;
-			width: 30%;
-			height: 100%;
-			background: linear-gradient(100deg, transparent, rgb(255 255 255 / 65%), transparent);
-			transform: skewX(-20deg);
-			animation: sticky-shine 3s infinite;
-		}
-
-		.sticky-cta__say {
-			display: block;
-			font-size: 11px;
 		}
 
 		.sticky-cta__btn {
@@ -184,22 +136,6 @@ const TEL = "0120-442-999";
 		}
 
 		:global(body.is-menu-open) .sticky-cta {
-			display: none;
-		}
-	}
-
-	@keyframes sticky-shine {
-		0% {
-			left: -40%;
-		}
-		40%,
-		100% {
-			left: 120%;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.sticky-cta__campaign::after {
 			display: none;
 		}
 	}
