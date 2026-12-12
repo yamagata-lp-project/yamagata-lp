@@ -4,14 +4,17 @@ import { Icon } from "astro-icon/components";
 import badge30min from "../../assets/lp/campaign-30min.png";
 import freedial from "../../assets/lp/campaign-freedial.png";
 import freedialWhite from "../../assets/lp/campaign-freedial-white.png";
-import CampaignOffer from "./CampaignOffer.astro";
+import { CAMPAIGN_END } from "../../config/campaign";
 
 const TEL = "0120-442-999";
 ---
 
 <section class="campaign-cta" aria-label="キャンペーンとお問い合わせ">
 	<div class="campaign-cta__inner">
-		<CampaignOffer />
+		<p class="campaign-cta__offer" data-campaign-end={CAMPAIGN_END}>
+			12/20までの回収で<br class="campaign-cta__br" />お見積り金額から<b>15%OFF</b>
+			<span class="campaign-cta__say">「15%OFFを見た」とお伝えください</span>
+		</p>
 
 		<p class="campaign-cta__speed">お急ぎの方は下記よりお問い合わせください！</p>
 		<div class="campaign-cta__now">
@@ -57,6 +60,62 @@ const TEL = "0120-442-999";
 	.campaign-cta__inner {
 		max-width: 830px;
 		margin-inline: auto;
+	}
+
+	.campaign-cta__offer {
+		position: relative;
+		overflow: hidden;
+		margin: 0 0 14px;
+		padding: 8px 12px;
+		background: #e60c2a;
+		color: #fff;
+		font-weight: 900;
+		font-size: 1.6rem;
+		line-height: 1.4;
+	}
+
+	.campaign-cta__offer[hidden] {
+		display: none;
+	}
+
+	.campaign-cta__offer b {
+		color: #fff200;
+		font-size: 2.2rem;
+	}
+
+	/* 赤帯を横切る光 */
+	.campaign-cta__offer::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: -40%;
+		width: 30%;
+		height: 100%;
+		background: linear-gradient(100deg, transparent, rgb(255 255 255 / 65%), transparent);
+		transform: skewX(-20deg);
+		animation: campaign-shine 3s infinite;
+	}
+
+	@keyframes campaign-shine {
+		0% {
+			left: -40%;
+		}
+		40%,
+		100% {
+			left: 120%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.campaign-cta__offer::after {
+			display: none;
+		}
+	}
+
+	.campaign-cta__say {
+		display: block;
+		font-size: 0.75em;
+		line-height: 1.4;
 	}
 
 	.campaign-cta__br {
@@ -196,6 +255,17 @@ const TEL = "0120-442-999";
 
 		.campaign-cta__br {
 			display: inline;
+		}
+
+		.campaign-cta__offer {
+			max-width: 346px;
+			margin: 0 auto 10px;
+			padding: 6px 8px;
+			font-size: 1.1rem;
+		}
+
+		.campaign-cta__offer b {
+			font-size: 1.5rem;
 		}
 
 		.campaign-cta__speed {
