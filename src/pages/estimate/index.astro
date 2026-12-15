@@ -8,6 +8,20 @@ import CampaignBar from "../../components/lp/CampaignBar.astro";
 const volumeOptions = ["軽トラックサイズ", "軽トラック以上", "不明・わからない"];
 
 const timeSlots = ["特になし", "午前", "午後"];
+
+const cityOptions = [
+	"山形市", "米沢市", "鶴岡市", "酒田市", "新庄市", "寒河江市", "上山市", "村山市", "長井市", "天童市", "東根市", "尾花沢市", "南陽市",
+	"東村山郡山辺町", "東村山郡中山町",
+	"西村山郡河北町", "西村山郡西川町", "西村山郡朝日町", "西村山郡大江町",
+	"北村山郡大石田町",
+	"最上郡金山町", "最上郡最上町", "最上郡舟形町", "最上郡真室川町", "最上郡大蔵村", "最上郡鮭川村", "最上郡戸沢村",
+	"東置賜郡高畠町", "東置賜郡川西町",
+	"西置賜郡小国町", "西置賜郡白鷹町", "西置賜郡飯豊町",
+	"東田川郡三川町", "東田川郡庄内町",
+	"飽海郡遊佐町",
+];
+
+const floorOptions = ["1階", "2階", "3階", "4階", "5階", "6階", "7階", "8〜10階", "11〜15階", "16階以上", "その他"];
 ---
 
 <Layout
@@ -59,13 +73,13 @@ const timeSlots = ["特になし", "午前", "午後"];
 					</div>
 
 					<div class="estimate__field">
-						<label class="estimate__label" for="phone">電話番号<span class="estimate__required">必須</span></label>
-						<input class="estimate__input" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="例：090-1234-5678" required />
+						<label class="estimate__label" for="phone">電話番号<span class="estimate__required" data-badge="phone" hidden>必須</span><span class="estimate__optional" data-badge-opt="phone">任意</span></label>
+						<input class="estimate__input" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="例：090-1234-5678" />
 					</div>
 
 					<div class="estimate__field">
-						<label class="estimate__label" for="email">メールアドレス<span class="estimate__required">必須</span></label>
-						<input class="estimate__input" type="email" id="email" name="email" autocomplete="email" placeholder="例：yamagata@example.com" required />
+						<label class="estimate__label" for="email">メールアドレス<span class="estimate__required" data-badge="email" hidden>必須</span><span class="estimate__optional" data-badge-opt="email">任意</span></label>
+						<input class="estimate__input" type="email" id="email" name="email" autocomplete="email" placeholder="例：yamagata@example.com" />
 					</div>
 				</section>
 
@@ -87,24 +101,30 @@ const timeSlots = ["特になし", "午前", "午後"];
 						</div>
 						<div class="estimate__field estimate__field--nested" data-residence-detail hidden>
 							<label class="estimate__label" for="residenceCity">市区町村<span class="estimate__required">必須</span></label>
-							<input class="estimate__input" type="text" id="residenceCity" name="residenceCity" placeholder="例：天童市" data-residence-input />
+							<select class="estimate__input" id="residenceCity" name="residenceCity" data-residence-input>
+									<option value="" disabled selected>選択してください</option>
+									{cityOptions.map((c) => <option value={c}>{c}</option>)}
+								</select>
 						</div>
 					</div>
 
 					<div class="estimate__field">
 						<label class="estimate__label" for="floor">お部屋の階数<span class="estimate__required">必須</span></label>
-						<input class="estimate__input" type="text" id="floor" name="floor" placeholder="例：3階" required />
+						<select class="estimate__input" id="floor" name="floor" required>
+								<option value="" disabled selected>選択してください</option>
+								{floorOptions.map((f) => <option value={f}>{f}</option>)}
+							</select>
 					</div>
 
 					<div class="estimate__field">
-						<span class="estimate__label">エレベーターの有無<span class="estimate__required">必須</span></span>
+						<span class="estimate__label">エレベーターの有無<span class="estimate__optional">任意</span></span>
 						<div class="estimate__radio-group">
 							<label class="estimate__radio">
-								<input type="radio" name="elevator" value="あり" required />
+								<input type="radio" name="elevator" value="あり" />
 								<span>あり</span>
 							</label>
 							<label class="estimate__radio">
-								<input type="radio" name="elevator" value="なし" required />
+								<input type="radio" name="elevator" value="なし" />
 								<span>なし</span>
 							</label>
 						</div>
@@ -176,10 +196,10 @@ const timeSlots = ["特になし", "午前", "午後"];
 					<h2 class="estimate__section-title">4. 回収希望日・備考</h2>
 
 					<div class="estimate__field">
-						<span class="estimate__label">第一希望日時<span class="estimate__required">必須</span></span>
+						<span class="estimate__label">第一希望日時<span class="estimate__optional">任意</span></span>
 						<div class="estimate__date-row">
-							<input class="estimate__input" type="date" id="date1" name="date1" data-estimate-date required />
-							<select class="estimate__input" id="time1" name="time1" required>
+							<input class="estimate__input" type="date" id="date1" name="date1" data-estimate-date />
+							<select class="estimate__input" id="time1" name="time1">
 								<option value="" disabled selected>時間帯を選択</option>
 								{timeSlots.map((t) => <option value={t}>{t}</option>)}
 							</select>
@@ -249,6 +269,23 @@ const timeSlots = ["特になし", "午前", "午後"];
 				residenceDetail.hidden = !isOutside;
 				residenceInput.required = isOutside;
 				if (!isOutside) residenceInput.value = "";
+			});
+		});
+
+		// contact method: only the chosen channel's field is required
+		const phoneInput = form.querySelector<HTMLInputElement>("#phone");
+		const emailInput = form.querySelector<HTMLInputElement>("#email");
+		const setRequired = (key: "phone" | "email", input: HTMLInputElement | null, on: boolean) => {
+			if (!input) return;
+			input.required = on;
+			form.querySelector<HTMLElement>(`[data-badge="${key}"]`)!.hidden = !on;
+			form.querySelector<HTMLElement>(`[data-badge-opt="${key}"]`)!.hidden = on;
+		};
+		form.querySelectorAll<HTMLInputElement>('input[name="contactMethod"]').forEach((radio) => {
+			radio.addEventListener("change", () => {
+				if (!radio.checked) return;
+				setRequired("phone", phoneInput, radio.value === "電話");
+				setRequired("email", emailInput, radio.value === "メール");
 			});
 		});
 

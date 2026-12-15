@@ -39,14 +39,9 @@ interface EstimatePayload {
 const REQUIRED_STRING_FIELDS: (keyof EstimatePayload)[] = [
 	"name",
 	"contactMethod",
-	"phone",
-	"email",
 	"residence",
 	"floor",
-	"elevator",
 	"volume",
-	"date1",
-	"time1",
 ];
 
 function json(data: unknown, status = 200) {
@@ -98,7 +93,10 @@ function parsePayload(body: unknown): EstimatePayload | null {
 	}
 	if (payload.residence === "山形市外" && !payload.residenceCity) return null;
 	if (!payload.privacy) return null;
-	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return null;
+	if (payload.contactMethod !== "電話" && payload.contactMethod !== "メール") return null;
+	if (payload.contactMethod === "電話" && !payload.phone) return null;
+	if (payload.contactMethod === "メール" && !payload.email) return null;
+	if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return null;
 
 	return payload;
 }
@@ -107,15 +105,15 @@ function buildSummaryRows(p: EstimatePayload): [string, string][] {
 	const rows: [string, string][] = [
 		["お名前", p.name],
 		["ご希望の連絡方法", p.contactMethod],
-		["電話番号", p.phone],
-		["メールアドレス", p.email],
+		["電話番号", p.phone || "(未入力)"],
+		["メールアドレス", p.email || "(未入力)"],
 		["お住まい", p.residence === "山形市外" ? `山形市外(${p.residenceCity})` : p.residence],
 		["お部屋の階数", p.floor],
-		["エレベーター", p.elevator],
+		["エレベーター", p.elevator || "(未入力)"],
 		["物量の目安", p.volume],
 		["回収希望の荷物", p.desiredItems.length ? p.desiredItems.join("、") : "(選択なし)"],
 		["回収希望の荷物(その他)", p.items || "(なし)"],
-		["第一希望日時", `${p.date1} ${p.time1}`],
+		["第一希望日時", p.date1 ? `${p.date1} ${p.time1 || ""}`.trim() : "(未入力)"],
 		["第二希望日時", p.date2 ? `${p.date2} ${p.time2 || ""}`.trim() : "(なし)"],
 		["備考", p.note || "(なし)"],
 	];
@@ -258,19 +256,22 @@ export const POST: APIRoute = async ({ request }) => {
 		resend.emails.send({
 			from: fromEmail,
 			to: toEmail.split(",").map((addr) => addr.trim()).filter(Boolean),
-			replyTo: payload.email,
+			...(payload.email ? { replyTo: payload.email } : {}),
 			subject: notification.subject,
 			text: notification.text,
 			html: notification.html,
 		}),
-		resend.emails.send({
-			from: fromEmail,
-			to: payload.email,
-			replyTo: AUTO_REPLY_REPLY_TO,
-			subject: autoReply.subject,
-			text: autoReply.text,
-			html: autoReply.html,
-		}),
+		// auto-reply only when the customer gave an email address
+		payload.email
+			? resend.emails.send({
+					from: fromEmail,
+					to: payload.email,
+					replyTo: AUTO_REPLY_REPLY_TO,
+					subject: autoReply.subject,
+					text: autoReply.text,
+					html: autoReply.html,
+				})
+			: Promise.resolve({ data: null, error: null }),
 	]);
 
 	const [notificationResult, autoReplyResult] = results;
